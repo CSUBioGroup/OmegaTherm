@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">UniStable training workflow</title>
+  <desc id="desc">A symmetric workflow diagram for UniStable, with ddG models on the left, dTm models on the right, and Self-distillation and Cross-distillation centered.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1.2 L7,4 L1,6.8 L2.6,4 Z" fill="#344054"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1.2 L7,4 L1,6.8 L2.6,4 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1.2 L7,4 L1,6.8 L2.6,4 Z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .row-label { fill: #667085; font: 600 14px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .title { fill: #101828; font: 700 28px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .subtitle { fill: #475467; font: 500 15px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .node-title { fill: #101828; font: 700 16px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .node-sub { fill: #344054; font: 500 13px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .node-small { fill: #667085; font: 500 12px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .ddg { fill: #ecfdf3; stroke: #079455; stroke-width: 2; }
+      .dtm { fill: #fff7ed; stroke: #f97316; stroke-width: 2; }
+      .center { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .final { fill: #f8fafc; stroke: #475467; stroke-width: 2; }
+      .arrow { fill: none; stroke: #344054; stroke-width: 2.2; marker-end: url(#arrow); }
+      .arrow-blue { fill: none; stroke: #2563eb; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .arrow-green { fill: none; stroke: #0f766e; stroke-width: 2.2; marker-end: url(#arrow-green); }
+      .arrow-dashed { fill: none; stroke: #667085; stroke-width: 2.2; stroke-dasharray: 6 6; marker-end: url(#arrow); }
+      .legend-text { fill: #475467; font: 500 13px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="820"/>
+  <text class="title" x="640" y="40" text-anchor="middle">UniStable Training Workflow</text>
+  <text class="subtitle" x="640" y="64" text-anchor="middle">Single-task Self-distillation + Cross-distillation Joint Model</text>
+
+  <g transform="translate(446 82)">
+    <line x1="0" y1="0" x2="36" y2="0" class="arrow-green"/>
+    <text x="48" y="5" class="legend-text">Pretrained weights</text>
+    <line x1="204" y1="0" x2="240" y2="0" class="arrow-dashed"/>
+    <text x="252" y="5" class="legend-text">Teacher / pseudo-label data</text>
+  </g>
+
+  <text class="row-label" x="640" y="374" text-anchor="middle">Stage 2 Teachers and Self-distillation</text>
+  <text class="row-label" x="640" y="524" text-anchor="middle">Distilled Models</text>
+
+  <!-- Row 1 -->
+  <rect class="ddg" x="90" y="132" width="320" height="78" rx="8"/>
+  <text class="node-title" x="250" y="166" text-anchor="middle">ddG Light PLM</text>
+  <text class="node-sub" x="250" y="190" text-anchor="middle">ddG_light_plm.py</text>
+
+  <rect class="dtm" x="870" y="132" width="320" height="78" rx="8"/>
+  <text class="node-title" x="1030" y="166" text-anchor="middle">dTm Light PLM</text>
+  <text class="node-sub" x="1030" y="190" text-anchor="middle">dTm_light_plm.py</text>
+
+  <!-- Row 2 -->
+  <rect class="ddg" x="90" y="252" width="320" height="78" rx="8"/>
+  <text class="node-title" x="250" y="284" text-anchor="middle">ddG Stage 1</text>
+  <text class="node-sub" x="250" y="301" text-anchor="middle">ddG_LocalTransformer_AntiSym_rank.py</text>
+
+  <rect class="dtm" x="870" y="252" width="320" height="78" rx="8"/>
+  <text class="node-title" x="1030" y="284" text-anchor="middle">dTm Stage 1</text>
+  <text class="node-sub" x="1030" y="301" text-anchor="middle">dTm_LocalTransformer_AntiSym_rank.py</text>
+
+  <!-- Row 3 -->
+  <rect class="ddg" x="90" y="382" width="320" height="88" rx="8"/>
+  <text class="node-title" x="250" y="418" text-anchor="middle">ddG Stage 2</text>
+  <text class="node-sub" x="250" y="434" text-anchor="middle">ddG_LocalTransformer_AntiSym_rank_FullFT.py</text>
+
+  <rect class="center" x="500" y="382" width="280" height="88" rx="8"/>
+  <text class="node-title" x="640" y="411" text-anchor="middle">Self-distillation</text>
+  <text class="node-sub" x="640" y="433" text-anchor="middle">add_cross_task_pseudo_labels.py</text>
+  <text class="node-small" x="640" y="455" text-anchor="middle">Pseudo-labeled paired data</text>
+
+  <rect class="dtm" x="870" y="382" width="320" height="88" rx="8"/>
+  <text class="node-title" x="1030" y="418" text-anchor="middle">dTm Stage 2</text>
+  <text class="node-sub" x="1030" y="434" text-anchor="middle">dTm_LocalTransformer_AntiSym_rank_FullFT.py</text>
+
+  <!-- Row 4 -->
+  <rect class="ddg" x="90" y="532" width="320" height="92" rx="8"/>
+  <text class="node-title" x="250" y="563" text-anchor="middle">ddG Stage 3</text>
+  <text class="node-sub" x="250" y="591" text-anchor="middle">Pseudo-finetuned single-task model</text>
+
+  <rect class="center" x="500" y="532" width="280" height="92" rx="8"/>
+  <text class="node-title" x="640" y="558" text-anchor="middle">Cross-distillation</text>
+  <text class="node-sub" x="640" y="580" text-anchor="middle">joint_fullft_localtransformer</text>
+  <text class="node-sub" x="640" y="598" text-anchor="middle">_cross_pseudo.py</text>
+  <text class="node-small" x="640" y="616" text-anchor="middle">Joint ddG + dTm</text>
+
+  <rect class="dtm" x="870" y="532" width="320" height="92" rx="8"/>
+  <text class="node-title" x="1030" y="563" text-anchor="middle">dTm Stage 3</text>
+  <text class="node-sub" x="1030" y="591" text-anchor="middle">Pseudo-finetuned single-task model</text>
+
+  <!-- Row 5 -->
+  <rect class="final" x="90" y="708" width="320" height="74" rx="8"/>
+  <text class="node-title" x="250" y="739" text-anchor="middle">ddG Prediction</text>
+  <text class="node-sub" x="250" y="761" text-anchor="middle">Joint + ddG Stage 3</text>
+
+  <rect class="final" x="870" y="708" width="320" height="74" rx="8"/>
+  <text class="node-title" x="1030" y="739" text-anchor="middle">dTm Prediction</text>
+  <text class="node-sub" x="1030" y="761" text-anchor="middle">Joint + dTm Stage 3</text>
+
+  <!-- Weight transfer arrows -->
+  <path class="arrow-green" d="M250 330 L250 376"/>
+  <path class="arrow-green" d="M1030 330 L1030 376"/>
+  <path class="arrow-green" d="M250 470 L250 526"/>
+  <path class="arrow-green" d="M1030 470 L1030 526"/>
+  <path class="arrow-green" d="M410 291 L475 291 L475 578 L500 578"/>
+  <path class="arrow-green" d="M870 291 L805 291 L805 578 L780 578"/>
+
+  <!-- Teacher and pseudo-label data arrows -->
+  <path class="arrow-dashed" d="M410 171 L445 171 L445 402 L500 402"/>
+  <path class="arrow-dashed" d="M870 171 L835 171 L835 402 L780 402"/>
+  <path class="arrow-dashed" d="M410 426 L494 426"/>
+  <path class="arrow-dashed" d="M870 426 L786 426"/>
+  <path class="arrow-blue" d="M560 470 L560 500 L330 500 L330 526"/>
+  <path class="arrow-blue" d="M640 470 L640 526"/>
+  <path class="arrow-blue" d="M720 470 L720 500 L950 500 L950 526"/>
+
+  <!-- Prediction fusion arrows -->
+  <path class="arrow" d="M250 624 L250 702"/>
+  <path class="arrow" d="M560 624 L560 666 L330 666 L330 702"/>
+  <path class="arrow" d="M720 624 L720 666 L950 666 L950 702"/>
+  <path class="arrow" d="M1030 624 L1030 702"/>
+</svg>
