@@ -1,8 +1,8 @@
-# UniTherm
+# OmegaTherm
 
-UniTherm: Unified prediction of protein stability changes from single and multiple mutations.
+OmegaTherm: Unified prediction of protein stability changes from single and multiple mutations.
 
-We also provides a user-friendly web server: https://zhanggroup.org/UniTherm , where you can submit your data to get the predicted results of our model.
+We also provides a user-friendly web server: https://zhanggroup.org/OmegaTherm , where you can submit your data to get the predicted results of our model.
 
 
 ## Environment
@@ -47,7 +47,7 @@ Multiple substitutions can be separated by semicolons, commas, or spaces.
 
 ## Training Overview
 
-UniTherm contains single-task ddG/dTm branches and one joint ddG+dTm branch. The single-task branches have three stages:
+OmegaTherm contains single-task ddG/dTm branches and one joint ddG+dTm branch. The single-task branches have three stages:
 
 ```text
 Light PLM + Stage 1 + Stage 2
@@ -60,7 +60,7 @@ Final prediction = Stage 3 single-task predictions + cross-distillation joint pr
 
 The arrows indicate either pretrained-weight transfer or pseudo-label/data flow. Stage 1 provides pretrained weights to Stage 2 and to the joint model. Stage 2 and the light PLM models provide teacher predictions for self-distillation. The self-distillation output feeds both Stage 3 single-task training and cross-distillation joint training. Stage 3 does not provide pretrained weights to the joint model; Stage 3 and the joint model are combined only at prediction time.
 
-![UniTherm training workflow](assets/UniTherm_training_workflow.svg)
+![OmegaTherm training workflow](assets/OmegaTherm_training_workflow.svg)
 
 The `ddG_light_plm.py` and `dTm_light_plm.py` scripts train light PLM models used by self-distillation. They are shown beside Stage 1/2 because they also provide teacher predictions for pseudo-label generation, but they are not part of the Stage 1/2/3 naming.
 
@@ -236,8 +236,8 @@ python predict_mutations.py \
 ## Citation
 If you use this repository in your research, please cite:
 ```
-@article{UniTherm,
-  title={Unified modeling of mutation-induced protein stability responses with UniTherm},
+@article{OmegaTherm,
+  title={Unified modeling of mutation-induced protein stability responses with OmegaTherm},
   author={Wang, Wenkang and Zhou, Yihang and Huang, Xiaoqiang and Yu, Wentao and Wu, Yifan and Yang, Qiurong and Xu, Fanding and Li, Min and Zhang, Yang},
   journal={},
   year={2026},
